@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rs99</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="hud-top">
+      <div class="brand-block">
+        <div class="brand-mark">RS99</div>
+        <div class="brand-subtitle">HD frontier shard</div>
+      </div>
+      <div class="orb-row">
+        <div class="stat-orb hp">
+          <span class="orb-label">HP</span>
+          <span class="orb-value" id="hpValue">94</span>
+        </div>
+        <div class="stat-orb prayer">
+          <span class="orb-label">PR</span>
+          <span class="orb-value" id="prayerValue">71</span>
+        </div>
+        <div class="stat-orb run">
+          <span class="orb-label">RN</span>
+          <span class="orb-value" id="runValue">82</span>
+        </div>
+      </div>
+      <div class="minimap-shell">
+        <canvas id="minimap" width="220" height="220"></canvas>
+        <button id="mapToggle" class="chrome-button" type="button">World Map</button>
+      </div>
+    </div>
+
+    <main class="game-layout">
+      <section class="viewport-shell">
+        <div class="viewport-frame">
+          <canvas id="renderCanvas"></canvas>
+          <div id="labelLayer" class="label-layer"></div>
+          <div id="clickHint" class="click-hint">Click terrain to move. Right-click for context.</div>
+          <div id="contextMenu" class="context-menu hidden"></div>
+        </div>
+      </section>
+
+      <aside class="panel-shell">
+        <div class="tab-strip">
+          <button class="tab-button active" data-tab="stats" type="button">Stats</button>
+          <button class="tab-button" data-tab="skills" type="button">Skills</button>
+          <button class="tab-button" data-tab="quests" type="button">Quests</button>
+          <button class="tab-button" data-tab="inventory" type="button">Inv</button>
+          <button class="tab-button" data-tab="gear" type="button">Gear</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="stats">
+          <div class="panel-card hero-card">
+            <div class="hero-name">Aero Adventurer</div>
+            <div class="hero-title">Pathfinder of the Ember Vale</div>
+            <div class="stat-line"><span>Combat Level</span><strong>99</strong></div>
+            <div class="stat-line"><span>Region</span><strong>Whiterune Basin</strong></div>
+            <div class="stat-line"><span>Status</span><strong>Ready</strong></div>
+          </div>
+          <div class="panel-card">
+            <div class="card-title">Vital Breakdown</div>
+            <div class="meter-row"><span>Hitpoints</span><div class="meter"><i style="width:94%"></i></div></div>
+            <div class="meter-row"><span>Prayer</span><div class="meter"><i style="width:71%"></i></div></div>
+            <div class="meter-row"><span>Run Energy</span><div class="meter"><i style="width:82%"></i></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="skills">
+          <div class="panel-card">
+            <div class="card-title">Core Skills</div>
+            <div class="skill-grid" id="skillGrid"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="quests">
+          <div class="panel-card">
+            <div class="card-title">Quest Journal</div>
+            <div class="quest-list" id="questList"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="inventory">
+          <div class="panel-card">
+            <div class="card-title">Pack</div>
+            <div class="inventory-grid" id="inventoryGrid"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="gear">
+          <div class="panel-card">
+            <div class="card-title">Equipment</div>
+            <div class="gear-layout" id="gearLayout"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="chat-shell">
+      <div class="chat-header">
+        <span>Clan Chat</span>
+        <span class="chat-mode">Public: On</span>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" maxlength="140" autocomplete="off" placeholder="Say something in the basin...">
+        <button class="chrome-button" type="submit">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="worldMapModal" class="world-map-modal hidden">
+    <div class="world-map-panel">
+      <div class="world-map-header">
+        <div>
+          <div class="world-map-title">World Map</div>
+          <div class="world-map-subtitle">Whiterune Basin and adjacent wilds</div>
+        </div>
+        <button id="closeMap" class="chrome-button" type="button">Close</button>
+      </div>
+      <div class="world-map-canvas-wrap">
+        <canvas id="worldMap" width="960" height="600"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/materialsLibrary/babylonjs.materials.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
